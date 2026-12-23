@@ -1,0 +1,4 @@
+site_name: Практические работы DevOps
+nav:
+  - Главная: index.md
+  - Проверка сервиса: check.md

@@ -1,0 +1,12 @@
+---
+- name: Verify the service through Nginx
+  hosts: vm
+  gather_facts: false
+  tasks:
+    - name: Check health response
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+        status_code: 200
+        return_content: true
+      register: health
+      failed_when: health.status != 200 or health.json.status != 'ok'

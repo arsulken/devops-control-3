@@ -30,3 +30,8 @@ def test_index(client):
         "version": "1.0.0",
         "status": "running",
     }
+
+
+def test_unknown_route(client):
+    """Проверяет ответ на запрос к несуществующему ресурсу."""
+    assert client.get("/missing").status_code == 404
